@@ -1,7 +1,10 @@
 package com.marcos.password_validator.infrastructure.config;
 
 import com.marcos.password_validator.application.usecase.ValidatePasswordUseCase;
+import com.marcos.password_validator.domain.repository.InMemoryPasswordValidationRepository;
+import com.marcos.password_validator.domain.repository.PasswordValidationRepository;
 import com.marcos.password_validator.domain.rule.*;
+import com.marcos.password_validator.domain.service.PasswordScoreCalculator;
 import com.marcos.password_validator.domain.validator.PasswordValidator;
 import org.springframework.context.annotation.*;
 
@@ -9,6 +12,16 @@ import java.util.List;
 
 @Configuration
 public class AppConfig {
+
+    @Bean
+    public PasswordScoreCalculator passwordScoreCalculator() {
+        return new PasswordScoreCalculator();
+    }
+
+    @Bean
+    public PasswordValidationRepository passwordValidationRepository() {
+        return new InMemoryPasswordValidationRepository();
+    }
 
     @Bean
     public PasswordValidator passwordValidator() {
@@ -22,7 +35,11 @@ public class AppConfig {
     }
 
     @Bean
-    public ValidatePasswordUseCase validatePasswordUseCase(PasswordValidator validator) {
-        return new ValidatePasswordUseCase(validator);
+    public ValidatePasswordUseCase validatePasswordUseCase(
+            PasswordValidator validator,
+            PasswordScoreCalculator calculator,
+            PasswordValidationRepository repository
+    ) {
+        return new ValidatePasswordUseCase(validator, calculator, repository);
     }
 }

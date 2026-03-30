@@ -6,6 +6,8 @@ import com.marcos.password_validator.application.dto.PasswordResponse;
 import com.marcos.password_validator.application.usecase.ValidatePasswordUseCase;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/password")
 public class PasswordController {
@@ -17,8 +19,12 @@ public class PasswordController {
     }
 
     @PostMapping("/validate")
-    public PasswordResponse validate(@RequestBody PasswordRequest request) {
-        var errors = useCase.execute(request.password);
-        return new PasswordResponse(errors);
+    public Object validate(@RequestBody PasswordRequest request) {
+        return useCase.execute(request.password);
     }
+
+/*    @GetMapping("/history")
+    public List<?> history() {
+        return repository.findAll();
+    }*/
 }
